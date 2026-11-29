@@ -1,0 +1,41 @@
+name: 'BuildPulse Upload Artifact'
+description: 'Upload a build artifact to BuildPulse storage. Drop-in for actions/upload-artifact on BuildPulse runners: no GitHub storage quota.'
+author: 'BuildPulse'
+inputs:
+  name:
+    description: 'Artifact name. Must be unique within the workflow run unless overwrite is true.'
+    default: 'artifact'
+  path:
+    description: 'A file, directory or wildcard pattern describing what to upload. One per line; lines starting with ! exclude.'
+    required: true
+  if-no-files-found:
+    description: 'What to do when nothing matches path: warn (default), error, or ignore.'
+    default: 'warn'
+  retention-days:
+    description: 'Days to keep the artifact, 1 to 90. Defaults to 90.'
+  compression-level:
+    description: 'Zip compression level, 0 (none, fastest) to 9 (smallest). Defaults to 6.'
+    default: '6'
+  overwrite:
+    description: 'Replace an artifact of the same name in this run instead of failing.'
+    default: 'false'
+  include-hidden-files:
+    description: 'Include files and directories whose names start with a dot.'
+    default: 'false'
+  aws-region:
+    description: 'Advanced. Region of the storage bucket. A BuildPulse runner supplies it.'
+  bucket:
+    description: 'Advanced. Storage bucket. A BuildPulse runner supplies it.'
+outputs:
+  artifact-id:
+    description: 'Id of the uploaded artifact. Pass it to buildpulse/download-artifact as artifact-ids.'
+  artifact-url:
+    description: 'BuildPulse page listing this run''s artifacts.'
+  artifact-digest:
+    description: 'SHA-256 of the uploaded zip.'
+runs:
+  using: 'node24'
+  main: '../dist/upload/index.js'
+branding:
+  icon: 'upload'
+  color: 'blue'

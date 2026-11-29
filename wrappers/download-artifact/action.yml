@@ -1,0 +1,30 @@
+# Published as buildpulse/download-artifact. See wrappers/upload-artifact.
+name: 'BuildPulse Download Artifact'
+description: 'Download artifacts uploaded with buildpulse/upload-artifact. Drop-in for actions/download-artifact on BuildPulse runners.'
+author: 'BuildPulse'
+inputs:
+  name: { description: 'Artifact to download; empty downloads all (see pattern)', default: '' }
+  artifact-ids: { description: 'Comma separated artifact ids', default: '' }
+  path: { description: 'Destination directory', default: '' }
+  pattern: { description: 'Glob artifact names must match', default: '' }
+  merge-multiple: { description: 'Extract several artifacts into one directory', default: 'false' }
+  github-token: { description: 'Not needed; accepted for compatibility', default: '' }
+  repository: { description: 'owner/repo the artifact was uploaded from', default: '' }
+  run-id: { description: 'Workflow run the artifact was uploaded in', default: '' }
+outputs:
+  download-path: { description: 'Where the artifacts were extracted', value: '${{ steps.down.outputs.download-path }}' }
+runs:
+  using: 'composite'
+  steps:
+    - id: down
+      uses: buildpulse/artifact/download@__ARTIFACT_SHA__
+      with:
+        name: ${{ inputs.name }}
+        artifact-ids: ${{ inputs.artifact-ids }}
+        path: ${{ inputs.path }}
+        pattern: ${{ inputs.pattern }}
+        merge-multiple: ${{ inputs.merge-multiple }}
+        github-token: ${{ inputs.github-token }}
+        repository: ${{ inputs.repository }}
+        run-id: ${{ inputs.run-id }}
+branding: { icon: 'download', color: 'blue' }

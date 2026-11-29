@@ -1,0 +1,34 @@
+name: 'BuildPulse Download Artifact'
+description: 'Download artifacts uploaded with buildpulse/upload-artifact. Drop-in for actions/download-artifact on BuildPulse runners.'
+author: 'BuildPulse'
+inputs:
+  name:
+    description: 'Name of the artifact to download. Leave empty to download every artifact of the run (see pattern).'
+  artifact-ids:
+    description: 'Comma separated artifact ids (from the upload step''s artifact-id output). Cannot be combined with name.'
+  path:
+    description: 'Destination directory. Defaults to the workspace.'
+  pattern:
+    description: 'Glob that artifact names must match when name is empty.'
+  merge-multiple:
+    description: 'When downloading several artifacts, extract them all into path instead of one directory per artifact.'
+    default: 'false'
+  github-token:
+    description: 'Not needed. Accepted so workflows written for actions/download-artifact keep working.'
+  repository:
+    description: 'owner/repo the artifact was uploaded from. Defaults to this repository. Must belong to your organization.'
+  run-id:
+    description: 'Workflow run the artifact was uploaded in. Defaults to this run.'
+  aws-region:
+    description: 'Advanced. Region of the storage bucket. A BuildPulse runner supplies it.'
+  bucket:
+    description: 'Advanced. Storage bucket. A BuildPulse runner supplies it.'
+outputs:
+  download-path:
+    description: 'Where the artifacts were extracted.'
+runs:
+  using: 'node24'
+  main: '../dist/download/index.js'
+branding:
+  icon: 'download'
+  color: 'blue'
